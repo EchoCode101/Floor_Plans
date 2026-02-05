@@ -1,0 +1,21 @@
+{
+  "name": "roomsketcher-api-data",
+  "version": "1.0.0",
+  "description": "Home Plans Gallery - A web application for browsing Roomsketcher home plans",
+  "main": "src/frontend/index.html",
+  "scripts": {
+    "start": "python src/backend/server.py",
+    "dev": "python src/backend/server.py",
+    "download": "python src/scripts/download_images_fast.py"
+  },
+  "keywords": [
+    "home-plans",
+    "roomsketcher",
+    "gallery",
+    "floor-plans"
+  ],
+  "author": "Roomsketcher API Data Project",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}

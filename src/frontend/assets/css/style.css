@@ -1,0 +1,515 @@
+/* Custom styles for Home Plans Gallery */
+
+:root {
+  /* Color Palette */
+  --primary-color: #6366f1; /* Indigo-500 */
+  --primary-hover: #4f46e5; /* Indigo-600 */
+  --secondary-color: #f1f5f9; /* Slate-100 */
+  --text-primary: #1e293b; /* Slate-800 */
+  --text-secondary: #64748b; /* Slate-500 */
+  --bg-body: #f8fafc; /* Slate-50 */
+  --bg-surface: #ffffff;
+  --border-color: #e2e8f0; /* Slate-200 */
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* Transitions */
+  --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Main Filters Section */
+#mainFiltersSection .card {
+  box-shadow: var(--shadow-md);
+  border: none;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  overflow: hidden;
+}
+
+#mainFiltersSection .card-header {
+  background-color: transparent;
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+/* Modern Filter Layout - Single Unified Panel */
+.filter-container {
+  padding: 1rem; /* Compact padding */
+}
+
+.filter-group-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-group-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-color);
+  opacity: 0.5;
+}
+
+#mainFiltersSection .form-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Sleek Inputs - Sharper Look */
+#mainFiltersSection .form-select,
+#mainFiltersSection .form-control,
+#mainFiltersSection .input-group-text {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface); /* White background */
+  color: var(--text-primary);
+  padding: 0.4rem 0.75rem; /* Compact padding */
+  font-size: 0.85rem;
+  transition: var(--transition-base);
+}
+
+#mainFiltersSection .input-group-text {
+  background-color: var(--secondary-color);
+  border-right: none;
+  color: var(--text-secondary);
+}
+
+#mainFiltersSection .form-control {
+  border-left: none;
+}
+
+/* Focus States */
+#mainFiltersSection .form-select:focus,
+#mainFiltersSection .form-control:focus {
+  background-color: var(--bg-surface);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+  outline: none;
+}
+
+#mainFiltersSection .input-group:focus-within .input-group-text {
+  background-color: var(--bg-surface);
+  border-color: var(--primary-color);
+  border-right: none;
+}
+
+#mainFiltersSection .input-group:focus-within .form-control {
+  border-left: none;
+}
+
+/* Buttons */
+#mainFiltersSection .btn {
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  letter-spacing: 0.02em;
+  border: none;
+  font-size: 0.85rem;
+}
+
+#mainFiltersSection .btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--primary-hover)
+  );
+  box-shadow: 0 2px 4px -1px rgba(79, 70, 229, 0.3);
+}
+
+#mainFiltersSection .btn-primary:hover {
+  box-shadow: 0 6px 10px -2px rgba(79, 70, 229, 0.4);
+  transform: translateY(-1px);
+}
+
+#mainFiltersSection .btn-outline-secondary {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+#mainFiltersSection .btn-outline-secondary:hover {
+  background-color: var(--secondary-color);
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+/* Toggle button styles - SLEEK GLASSMOPHISM */
+.toggle-view-btn {
+  position: absolute;
+  top: 1rem; /* Adjust positioning */
+  right: 1rem;
+  z-index: 20;
+
+  /* Sleek Glass Look */
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+
+  color: var(--text-primary) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Ensure visibility if not hovered */
+  opacity: 0.8;
+  transform: translateY(0);
+}
+
+/* Active State for Toggle */
+.toggle-view-btn.active {
+  background: var(--primary-color) !important;
+  color: white !important;
+  opacity: 1;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.toggle-view-btn:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  background: white !important;
+  color: var(--primary-color) !important;
+}
+
+.toggle-view-btn.active:hover {
+  background: var(--primary-hover) !important;
+  color: white !important;
+}
+
+/* Specific fix for modal toggle buttons */
+#projectModal .toggle-view-btn {
+  opacity: 1 !important; /* Always visible in modal */
+  transform: none !important;
+  position: relative !important; /* Let flexbox handle it if in group */
+  top: auto;
+  right: auto;
+  margin: 0 !important;
+  border-radius: 0;
+}
+/* 
+#projectModal .btn-group {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-md);
+} */
+
+#projectModal .btn-group .btn {
+  border-radius: var(--radius-sm);
+  border: none !important;
+  margin: 0 2px;
+}
+.project-info {
+    padding: 20px ;
+  }
+/* Loading states */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  z-index: 20;
+}
+
+/* Responsive adjustments for main filters */
+@media (max-width: 991.98px) {
+  #mainFiltersSection .col-lg-8,
+  #mainFiltersSection .col-lg-4 {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  #mainFiltersSection .row.g-3 {
+    gap: 0.5rem !important; /* Tighter on mobile */
+  }
+}
+
+/* Card image container */
+.card{
+  border-radius: var(--radius-lg);
+}
+.card-img-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--secondary-color);
+}
+
+.card-img-container .placeholder-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+}
+
+/* Smooth transitions */
+.fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-content {
+  border: none;
+  border-radius: 1rem; /* More rounded */
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  padding: 1.5rem;
+}
+
+.modal-body {
+  padding: 2rem; /* More breathing room */
+  background-color: var(--bg-surface);
+}
+
+.modal-title {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+}
+
+.modal-lg {
+  --bs-modal-width: 1300px;
+}
+
+/* Unit Toggle Styles */
+.form-check-input {
+  cursor: pointer;
+  border-color: var(--border-color);
+  width: 2em; /* Smaller toggle */
+  height: 1.1em;
+}
+
+.form-check-input:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.form-check-input:focus {
+  border-color: var(--primary-color);
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.25);
+}
+
+/* Filter State Styles */
+.filter-pending {
+  border-color: #f59e0b !important; /* Amber-500 */
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2) !important;
+}
+
+.filter-active {
+  border-color: var(--primary-color) !important;
+  background-color: rgba(99, 102, 241, 0.05);
+}
+
+/* Pending Indicator Animation */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+#pendingIndicator {
+  animation: pulse 2s infinite;
+  background-color: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: 2rem;
+}
+
+/* Range Slider Container */
+.range-slider-container {
+  position: relative;
+  width: 100%;
+  height: 25px; /* Sufficient height for thumbs */
+}
+
+.range-slider {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--border-color);
+  border-radius: 3px;
+}
+
+.range-track {
+  /* Base track background */
+  width: 100%;
+  height: 100%;
+  background-color: var(--border-color);
+  border-radius: 3px;
+  position: absolute;
+  z-index: 1;
+}
+
+.range-progress {
+  /* Colored progress bar */
+  position: absolute;
+  height: 100%;
+  background-color: var(--primary-color);
+  border-radius: 3px;
+  z-index: 2;
+  /* Left/Right handled by JS */
+}
+
+.range-input {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 6px;
+  background: none;
+  pointer-events: none; /* Allows click-through to other element if needed, but mainly for overlap */
+  -webkit-appearance: none;
+  appearance: none;
+  z-index: 3; /* Above track */
+  margin: 0; /* Reset margins */
+}
+
+/* Webkit Thumb */
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--bg-surface);
+  border: 2px solid var(--primary-color);
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto; /* Re-enable pointer events for thumb */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.range-input::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Firefox Thumb */
+.range-input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: var(--bg-surface);
+  border: 2px solid var(--primary-color);
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.range-input::-moz-range-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive adjustments for range slider */
+@media (max-width: 767.98px) {
+  .sidebar {
+    position: fixed;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  
+  .project-image {
+    height: 200px;
+    min-height: auto;
+  }
+
+  .range-slider {
+    margin: 0 10px;
+  }
+
+  .range-values {
+    margin: 0 10px;
+  }
+
+  main {
+    padding-top: 1rem;
+  }
+}

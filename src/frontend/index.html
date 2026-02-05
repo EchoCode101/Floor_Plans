@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Plans Gallery</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Mobile sidebar overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <nav
+          class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse"
+          id="sidebar"
+        >
+          <div class="position-sticky pt-3">
+            <div
+              class="d-flex justify-content-between align-items-center px-3 mb-3"
+            >
+              <h5 class="sidebar-heading mb-0">Menu</h5>
+              <button
+                class="btn btn-sm btn-outline-secondary d-md-none"
+                id="closeSidebar"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+            <!-- Navigation Tabs -->
+            <div class="list-group mb-3" id="navTabs">
+              <button
+                class="list-group-item list-group-item-action active"
+                id="categoriesTab"
+                data-tab="categories"
+              >
+                <i class="bi bi-grid"></i> Categories
+              </button>
+              <button
+                class="list-group-item list-group-item-action"
+                id="filtersTab"
+                data-tab="filters"
+              >
+                <i class="bi bi-funnel"></i> Filters
+              </button>
+            </div>
+            <!-- Categories Panel -->
+            <div id="categoriesPanel" class="tab-panel">
+              <div class="list-group" id="categoryList">
+                <!-- Categories will be populated by JavaScript -->
+              </div>
+            </div>
+            <!-- Filters Panel -->
+            <div id="filtersPanel" class="tab-panel d-none">
+              <div class="px-3 text-center py-4">
+                <i class="bi bi-funnel display-4 text-muted mb-3"></i>
+                <h6>Filters moved to main content area</h6>
+                <p class="text-muted small">
+                  Use the filter controls above the project grid for better
+                  experience
+                </p>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+          <!-- Filters Section -->
+          <div id="mainFiltersSection" class="d-none mb-4">
+            <div class="card">
+              <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span><i class="bi bi-sliders"></i> Filter Projects</span>
+                  <span
+                    id="searchScopeIndicator"
+                    class="badge bg-primary opacity-75 fw-normal font-monospace"
+                    >All Categories</span
+                  >
+                </div>
+              </div>
+              <div class="card-body ">
+                <div class="filter-container">
+                  <div class="row g-4">
+                    <!-- Top Row: Search (Larger) -->
+                    <div class="col-lg-4 col-md-6">
+                      <label class="form-label">Search</label>
+                      <div class="input-group">
+                        <span class="input-group-text">
+                          <i class="bi bi-search"></i>
+                        </span>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="searchInput"
+                          placeholder="Search projects..."
+                        />
+                        <button
+                          class="btn btn-outline-secondary"
+                          type="button"
+                          id="clearSearch"
+                        >
+                          <i class="bi bi-x-lg"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Sort -->
+                    <div class="col-lg-2 col-md-6">
+                      <label class="form-label">Sort by</label>
+                      <select class="form-select" id="sortSelect">
+                        <option value="title">Title</option>
+                        <option value="size-asc">Size (Low to High)</option>
+                        <option value="size-desc">Size (High to Low)</option>
+                        <option value="beds">Bedrooms</option>
+                        <option value="baths">Bathrooms</option>
+                      </select>
+                    </div>
+
+                    <!-- Collection -->
+                    <div class="col-lg-3 col-md-6">
+                      <label class="form-label">Collection</label>
+                      <select class="form-select" id="collectionFilter">
+                        <option value="">All Collections</option>
+                      </select>
+                    </div>
+
+                    <!-- Units Toggle -->
+                    <div class="col-lg-3 col-md-6 d-flex align-items-end mb-1">
+                      <div class="form-check form-switch me-auto">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          id="unitToggle"
+                        />
+                        <label
+                          class="form-check-label ms-2 small fw-bold text-muted"
+                          for="unitToggle"
+                        >
+                          Show in <span id="unitLabel">m²</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Horizontal Divider -->
+                    <div class="col-12 my-2">
+                      <hr class="text-muted opacity-25" />
+                    </div>
+
+                    <!-- Row 2: Smaller Filters & Range -->
+                    <div class="col-lg-2 col-md-4 col-6 mt-0">
+                      <label class="form-label">Bedrooms</label>
+                      <select class="form-select" id="bedFilter">
+                        <option value="">Any</option>
+                        <option value="0">Studio</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5+">5+</option>
+                      </select>
+                    </div>
+
+                    <div class="col-lg-2 col-md-4 col-6 mt-0">
+                      <label class="form-label">Bathrooms</label>
+                      <select class="form-select" id="bathFilter">
+                        <option value="">Any</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4+</option>
+                      </select>
+                    </div>
+
+                    <div class="col-lg-4 col-md-4 mt-0">
+                      <label class="form-label d-flex justify-content-between">
+                        <span>Size Range</span>
+                        <span class="text-muted small" id="sizeUnitLabel"
+                          >(m²)</span
+                        >
+                      </label>
+                      <div class="range-slider-container px-2">
+                        <div class="range-slider" id="sizeRangeSlider">
+                          <div class="range-track"></div>
+                          <div class="range-progress"></div>
+                          <input
+                            type="range"
+                            class="range-input"
+                            id="minSizeSlider"
+                            min="0"
+                            max="1200"
+                            value="0"
+                            step="5"
+                          />
+                          <input
+                            type="range"
+                            class="range-input"
+                            id="maxSizeSlider"
+                            min="0"
+                            max="1200"
+                            value="1200"
+                            step="5"
+                          />
+                        </div>
+                        <div
+                          class="range-values d-flex justify-content-between mt-4"
+                        >
+                          <span
+                            class="badge bg-light text-dark border small"
+                            id="minSizeValue"
+                            >0</span
+                          >
+                          <span
+                            class="badge bg-light text-dark border small"
+                            id="maxSizeValue"
+                            >1200</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div
+                      class="col-lg-4 col-md-12 d-flex align-items-end justify-content-end gap-2 mt-0"
+                    >
+                      <div class="text-end me-2">
+                        <div
+                          class="badge bg-warning text-dark d-none shadow-sm"
+                          id="pendingIndicator"
+                        >
+                          <i class="bi bi-hourglass-split"></i> Pending
+                        </div>
+                        <small
+                          class="text-muted d-block mt-1"
+                          id="resultCount"
+                        ></small>
+                      </div>
+                      <button
+                        class="btn btn-outline-secondary"
+                        id="resetFilters"
+                      >
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                      </button>
+                      <button
+                        class="btn btn-primary flex-grow-1"
+                        id="applyFilters"
+                      >
+                        Apply
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"
+          >
+            <div class="d-flex align-items-center">
+              <button
+                class="btn btn-outline-secondary me-3 d-md-none"
+                id="mobileMenuToggle"
+              >
+                <i class="bi bi-list"></i>
+              </button>
+              <h1 class="h2" id="pageTitle">Home Plans Gallery</h1>
+            </div>
+          </div>
+
+          <!-- Loading indicator -->
+          <div
+            id="loadingIndicator"
+            class="text-center py-5"
+            style="display: none"
+          >
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading projects...</p>
+          </div>
+
+          <!-- Error message -->
+          <div
+            id="errorMessage"
+            class="alert alert-danger"
+            style="display: none"
+          ></div>
+
+          <!-- Projects grid -->
+          <div id="projectsGrid" class="row g-4">
+            <!-- Project cards will be populated by JavaScript -->
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <div
+      class="modal fade"
+      id="projectModal"
+      tabindex="-1"
+      aria-labelledby="projectModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="projectModalLabel">Project Details</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-10">
+                <div class="position-relative">
+                  <img
+                    id="modalImage"
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23ddd' width='400' height='300'/%3E%3Ctext fill='%23999' font-family='sans-serif' font-size='18' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3ELoading image...%3C/text%3E%3C/svg%3E"
+                    alt=""
+                    class="img-fluid rounded"
+                    style="min-height: 400px; object-fit: cover"
+                  />
+                  <div
+                    class="btn-group position-absolute top-0 end-0 m-2"
+                    role="group"
+                  >
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm toggle-view-btn"
+                      id="modalToggle2D"
+                    >
+                      <i class="bi bi-square"></i> 2D
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm toggle-view-btn"
+                      id="modalToggle3D"
+                    >
+                      <i class="bi bi-box"></i> 3D
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-2">
+                <h4 id="modalTitle"></h4>
+                <div class="project-specs mb-3">
+                  <div class="mb-2">
+                    <i class="bi bi-door-open"></i>
+                    <span id="modalBeds"></span> Beds
+                  </div>
+                  <div class="mb-2">
+                    <i class="bi bi-droplet"></i>
+                    <span id="modalBaths"></span> Baths
+                  </div>
+                  <div class="mb-2">
+                    <i class="bi bi-rulers"></i>
+                    <span id="modalSize"></span>
+                    <span id="modalSizeUnit">m²</span>
+                  </div>
+                  <div class="mb-2">
+                    <i class="bi bi-tag"></i>
+                    <span id="modalCollection"></span>
+                  </div>
+                </div>
+                <div class="text-muted small">
+                  <p id="modalDescription"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div> -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script type="module" src="assets/js/app.js"></script>
+  </body>
+</html>
